@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang='ru'>
+<head>
+<meta charset='utf-8'>
+<meta name='viewport' content='width=device-width, initial-scale=1'>
+<title>MoneyFlow Preview</title>
+<style>
+body{margin:0;font-family:Arial,sans-serif;background:#eef3f9;color:#111827}*{box-sizing:border-box}
+.app{max-width:390px;margin:20px auto;background:#f8fafd;border:1px solid #d8e0ec;border-radius:32px;overflow:hidden;box-shadow:0 20px 40px rgba(28,37,65,.12);min-height:800px;position:relative}
+.screen{display:none;padding:24px 20px 90px 20px;min-height:800px}.screen.active{display:block}
+.title{font-size:28px;font-weight:700}.sub{font-size:15px;color:#6b7280;margin-top:6px}.btn{height:56px;border:none;border-radius:18px;padding:0 18px;font-size:18px;font-weight:700;cursor:pointer}.primary{background:#3A86FF;color:#fff}.secondary{background:#fff;color:#3A86FF;border:2px solid #3A86FF}.field{width:100%;height:56px;border-radius:16px;border:1px solid #e5e7eb;padding:0 16px;margin-top:14px;font-size:16px;background:#fff}.card{background:#fff;border-radius:22px;box-shadow:0 10px 24px rgba(28,37,65,.08)}
+.hero{height:170px;padding:20px;background:linear-gradient(135deg,#1C2541,#3A86FF);color:#fff}.money{font-size:36px;font-weight:700;margin-top:18px}.row{display:flex;gap:12px}.col{display:flex;flex-direction:column}.action{flex:1;height:70px;display:flex;align-items:center;justify-content:center;font-size:14px;color:#6b7280}.item{padding:18px;display:flex;justify-content:space-between;align-items:center;margin-top:10px}.green{color:#2DC653}.red{color:#EF476F}.nav{position:absolute;left:12px;right:12px;bottom:12px;background:#fff;border-radius:18px;border:1px solid #e5e7eb;display:flex;justify-content:space-around;padding:12px 8px}.nav button{background:none;border:none;font-size:14px;color:#6b7280;cursor:pointer}.nav button.active{color:#3A86FF;font-weight:700}.chip{padding:10px 16px;border-radius:12px;border:1px solid #dbe3ef;background:#fff;cursor:pointer}.chip.active{background:#3A86FF;color:#fff;border-color:#3A86FF}.avatar{width:96px;height:96px;border-radius:50%;background:linear-gradient(135deg,#3A86FF,#6AA7FF);margin:0 auto}.center{text-align:center}.topspace{margin-top:24px}
+.donut{width:180px;height:180px;border-radius:50%;margin:24px auto;background:conic-gradient(#3A86FF 0 34%, #EF476F 34% 58%, #2DC653 58% 80%, #F4B53F 80% 100%);display:flex;align-items:center;justify-content:center}.donut:after{content:'34%';width:128px;height:128px;border-radius:50%;background:#f8fafd;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:24px}.seg{display:flex;gap:10px}.seg button{flex:1;height:44px;border-radius:14px;border:1px solid #e5e7eb;background:#fff;cursor:pointer}.seg button.active{background:#2DC653;color:#fff;border-color:#2DC653}.menuRow{height:56px;background:#fff;border-radius:18px;margin-top:10px;display:flex;align-items:center;justify-content:space-between;padding:0 18px;box-shadow:0 10px 24px rgba(28,37,65,.08)}
+</style>
+</head>
+<body>
+<div class='app'>
+  <div id='welcome' class='screen active center'>
+    <div style='margin-top:110px;width:84px;height:84px;border-radius:24px;background:linear-gradient(135deg,#3A86FF,#6AA7FF);margin-left:auto;margin-right:auto'></div>
+    <div class='title topspace'>MoneyFlow</div>
+    <div class='sub'>Управляй своими финансами<br>просто и удобно</div>
+    <div class='topspace'></div>
+    <button class='btn primary' style='width:100%' onclick="go('login')">Войти</button>
+    <div style='height:12px'></div>
+    <button class='btn secondary' style='width:100%' onclick="go('register')">Регистрация</button>
+  </div>
+  <div id='register' class='screen'>
+    <div style='font-size:22px'>←</div>
+    <div class='title topspace'>Создать аккаунт</div>
+    <div class='sub'>Введите свои данные</div>
+    <input class='field' placeholder='Имя'>
+    <input class='field' placeholder='Email'>
+    <input class='field' placeholder='Пароль'>
+    <input class='field' placeholder='Повторите пароль'>
+    <div style='height:24px'></div>
+    <button class='btn primary' style='width:100%' onclick="go('home')">Создать аккаунт</button>
+  </div>
+  <div id='login' class='screen'>
+    <div style='font-size:22px'>←</div>
+    <div class='title topspace'>С возвращением</div>
+    <div class='sub'>Войдите в аккаунт</div>
+    <input class='field' placeholder='Email / логин'>
+    <input class='field' placeholder='Пароль'>
+    <div class='sub' style='text-align:right;margin-top:12px'>Забыли пароль?</div>
+    <div style='height:24px'></div>
+    <button class='btn primary' style='width:100%' onclick="go('home')">Войти</button>
+  </div>
+  <div id='home' class='screen'>
+    <div class='title'>Привет, Владислав 👋</div>
+    <div class='sub'>Вот твои финансы за сегодня</div>
+    <div class='card hero topspace'>
+      <div style='font-size:14px;color:#dfe8ff'>Общий баланс</div>
+      <div class='money'>₽ 128 540</div>
+      <div class='row' style='justify-content:space-between;margin-top:28px;font-size:14px'>
+        <div style='color:#d1ffe0'>Доходы +52 000</div><div style='color:#ffd1dc'>Расходы -18 700</div>
+      </div>
+    </div>
+    <div class='row topspace'>
+      <div class='card action'>Доход</div>
+      <div class='card action'>Расход</div>
+      <div class='card action' onclick="go('stats')">Стат</div>
+    </div>
+    <div style='margin-top:22px;font-size:20px;font-weight:700'>Последние операции</div>
+    <div class='card item'><span>Netflix</span><span class='red'>-799 ₽</span></div>
+    <div class='card item'><span>Зарплата</span><span class='green'>+45 000 ₽</span></div>
+    <div class='card item'><span>Кофе</span><span class='red'>-230 ₽</span></div>
+  </div>
+  <div id='add' class='screen'>
+    <div style='font-size:22px'>← Новая операция</div>
+    <div class='seg topspace'><button class='active'>Доход</button><button>Расход</button></div>
+    <input class='field' placeholder='Сумма'>
+    <input class='field' placeholder='Категория'>
+    <input class='field' placeholder='Дата'>
+    <input class='field' placeholder='Комментарий'>
+    <div style='height:24px'></div>
+    <button class='btn primary' style='width:100%'>Сохранить</button>
+  </div>
+  <div id='stats' class='screen'>
+    <div class='title'>Статистика</div>
+    <div class='row topspace'><div class='chip active'>Неделя</div><div class='chip'>Месяц</div><div class='chip'>Год</div></div>
+    <div class='donut'></div>
+    <div class='card' style='padding:18px'>
+      <div style='font-weight:700'>Больше всего трат</div>
+      <div class='sub' style='margin-top:8px'>Еда — 34%</div>
+    </div>
+  </div>
+  <div id='profile' class='screen center'>
+    <div class='title' style='text-align:left'>Личный кабинет</div>
+    <div class='avatar topspace'></div>
+    <div style='font-size:24px;font-weight:700;margin-top:14px'>Владислав Солдатов</div>
+    <div class='sub'>soldatov@mail.com</div>
+    <div style='height:18px'></div>
+    <button class='btn secondary' style='width:100%'>Редактировать профиль</button>
+    <div class='menuRow topspace'><span>Личные данные</span><span>></span></div>
+    <div class='menuRow'><span>Безопасность</span><span>></span></div>
+    <div class='menuRow'><span>Уведомления</span><span>></span></div>
+    <div class='menuRow'><span>О приложении</span><span>></span></div>
+    <div style='margin-top:22px;color:#EF476F;font-weight:700'>Выйти</div>
+  </div>
+  <div class='nav'>
+    <button id='nav-home' class='active' onclick="go('home')">Home</button>
+    <button id='nav-stats' onclick="go('stats')">Stats</button>
+    <button id='nav-add' onclick="go('add')">+</button>
+    <button id='nav-profile' onclick="go('profile')">Profile</button>
+  </div>
+</div>
+<script>
+const screens=['welcome','register','login','home','add','stats','profile'];
+function go(id){screens.forEach(s=>document.getElementById(s).classList.remove('active'));document.getElementById(id).classList.add('active');['home','stats','add','profile'].forEach(n=>document.getElementById('nav-'+n)?.classList.remove('active'));if(['home','stats','add','profile'].includes(id)){document.getElementById('nav-'+id).classList.add('active');}}
+</script>
+</body>
+</html>
